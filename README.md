@@ -29,6 +29,12 @@ Seeing the green check means the whole chain works: the frontend ran with Bun an
 Rails through the same proxy shape used by the assessment, and Rails applied its migration and
 queried PostgreSQL.
 
+Once the green check shows, the page also gives you your pre-flight key,
+`WOVEN-PREFLIGHT-GREEN`, and a **Return to Woven to unlock your assessment** button, which opens
+<https://scenarios.woventeams.com/preflight/passed?key=WOVEN-PREFLIGHT-GREEN>. If the link doesn't
+unlock your assessment, paste the key into your Woven Getting Started page. The key and the
+button only appear on a green check.
+
 The `migrate`, `tooling`, `playwright`, and `extractor` services exit with code 0 after doing
 their work. They are one-shot services, so seeing them stopped is expected.
 

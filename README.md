@@ -93,6 +93,10 @@ docker run --rm -e HOME="$HOME" -u "$(id -u):$(id -g)" -w "$PWD" "${mounts[@]}" 
   extract_claude_session_log.py --all   # or extract_codex_session_log.py / extract_copilot_session_log.py
 ```
 
+That block assumes macOS or Linux paths. For Claude Code, `bash scripts/extract_claude_session_logs.sh`
+runs the same extraction and also works on Windows under Git Bash, where Docker can't use
+`C:/...` paths inside the container.
+
 Swap the mounted session-storage directory (and script) for Codex (`~/.codex/sessions`) or
 Copilot (`~/.copilot`) — the container only gets read-only access to that one directory, plus
 read-write access to this checkout and `/tmp` (where pasted images get dumped), nothing else
